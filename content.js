@@ -74,11 +74,17 @@ function insertButton() {
     if (document.getElementById("release-formatter-copy-btn"))
         return;
     // ボタンを挿入する場所を探す
-    const actionArea = document.querySelector('nav[aria-label="Breadcrumb"]') ?? document.body;
+    let actionArea = document.querySelector('nav[aria-label="Breadcrumb"]') ?? document.body;
+    if (window.location.pathname.endsWith("new")) {
+        const strong = Array.from(document.querySelectorAll("strong"))
+            .filter((e) => e.textContent === "New release")
+            .at(0);
+        actionArea = strong?.parentElement?.parentElement ?? document.body;
+    }
     if (actionArea instanceof HTMLElement) {
         actionArea.style.position = "relative";
         const button = createCopyButton();
-        actionArea.insertBefore(button, actionArea.firstChild);
+        actionArea.insertBefore(button, actionArea.lastChild);
     }
 }
 // ページ読み込み時と動的更新時に実行
