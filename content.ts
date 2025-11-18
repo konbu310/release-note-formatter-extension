@@ -35,9 +35,9 @@ function formatForScrapbox(title: string, body: string): string {
     if (trimmed.match(/in #\d+/)) {
       trimmed = trimmed.replace(/in #(\d+)/g, `in [#$1 ${repoUrl}/pull/$1]`);
     }
-    // dependabotのユーザー名から[bot]を削除
-    if (trimmed.match(/@dependabot\[bot\]/)) {
-      trimmed = trimmed.replace(/@dependabot\[bot\]/g, "@dependabot");
+    // ユーザー名から[bot]を削除
+    if (trimmed.match(/@(.+)\[bot\]/)) {
+      trimmed = trimmed.replace(/@(.+)\[bot\]/g, "@$1(bot)");
     }
     formatted += `${trimmed}\n`;
   }
